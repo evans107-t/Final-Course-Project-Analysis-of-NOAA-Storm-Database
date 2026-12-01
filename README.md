@@ -47,6 +47,7 @@ The report was produced with:
 - R 4.6.1 on macOS Tahoe 26.6.2
 - dplyr 1.2.1
 - readr 2.2.0
+- ggplot2 4.0.3 (used for all five figures)
 - knitr 1.51 and rmarkdown 2.31 (used to knit the report and format the tables)
 
 The full session information is at the end of the published report.
@@ -55,7 +56,7 @@ The full session information is at the end of the published report.
 
 1. Clone or download this repository.
 2. Open `NOAA-Storm-Analysis.Rproj` in RStudio.
-3. Install the required packages if needed: `install.packages(c("dplyr", "readr", "knitr", "rmarkdown"))`.
+3. Install the required packages if needed: `install.packages(c("dplyr", "readr", "ggplot2", "knitr", "rmarkdown"))`.
 4. Open `FinalAnalysis.Rmd` and click **Knit**.
 5. To run `FinalAnalysis.R` instead of knitting, maximize the Plots pane first. Figures 2 and 3 are large panel plots and fail with "figure margins too large" in a small pane.
 
@@ -64,6 +65,7 @@ All file paths are relative to the project folder, so the report runs on any com
 ## Key findings
 
 - **Health impact:** Heat (Heat and Excessive Heat combined) caused the most deaths and injuries in 2024 (745), followed closely by tornadoes (711). Heat caused mostly deaths, while tornadoes caused mostly injuries. By deaths alone, Flash Flood (118) ranks second, more than twice tornadoes (53). Kept separate, neither heat category would outrank tornadoes.
+- **Where people died:** Using the fatalities file, 59% of tornado deaths happened in mobile or trailer homes and 97% of rip current deaths happened in the water. The location is unknown for 68% of heat deaths.
 - **By state:** Thunderstorm Wind was the most common event in 36 of 51 places (50 states and DC). The other 15 most often recorded events that fit their local climate, such as Hail in Texas and Heat in Oklahoma. Thunderstorm Wind made up 60% of Georgia's events, while Oregon's top type, Heavy Snow, made up only 17.6% of its events.
 - **By month:** Winter events peaked in January, Hail and Thunderstorm Wind in May, Heat in July, Flash Floods in August, and Drought in November.
 - **Cost vs. health:** Hurricanes caused about $6.8 billion in damage from only 76 events, more than twice any other event type. The costliest event types were mostly not the most harmful to health. Flash Flood and Tornado were the only types in the top four of both rankings, and Heat, which harmed the most people, had almost no recorded damage.
