@@ -44,7 +44,7 @@ Files downloaded on November 23, 2026.
 
 The report was produced with:
 
-- R 4.6.1 on macOS Tahoe 26.6.2
+- R 4.6.1 on macOS Tahoe 26.7.3
 - dplyr 1.2.1
 - readr 2.2.0
 - ggplot2 4.0.3 (used for all five figures)

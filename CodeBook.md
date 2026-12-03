@@ -110,6 +110,7 @@ These are added to the `details` table in `FinalAnalysis.Rmd`.
 | Name | Description |
 |---|---|
 | `keep_states` | The 50 state names in capital letters plus "DISTRICT OF COLUMBIA". Used to build `details_states`. |
+| `n_events` | Function that returns how many events of one type happened in one state, using `state_type_counts`. Used in the Question 2 paragraphs to pull state counts from the data instead of typing them. |
 | `flood_months` | Flood's number of events in each month. Used in the Question 3 Answer. |
 | `heat_zero_damage` | Number of heat events recorded with $0 in property damage (3,908). Used in the Question 4 Answer. |
 | `heat_check` | Health totals for Heat, Excessive Heat, and Tornado before the heat categories are combined. Used in Data Processing and Limitations. |

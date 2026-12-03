@@ -1,10 +1,10 @@
-## ----load-packages, message=FALSE------------------------------------------------------------------------------------------------------------------------
+## ----load-packages, message=FALSE-------------------------------------------------------------------------
 library(dplyr)
 library(readr)
 library(ggplot2)
 
 
-## ----download-data---------------------------------------------------------------------------------------------------------------------------------------
+## ----download-data----------------------------------------------------------------------------------------
 if (!file.exists("data")) {
   dir.create("data")
 }
@@ -20,7 +20,7 @@ for (f in file_names) {
 }
 
 
-## ----load-data, cache=TRUE-------------------------------------------------------------------------------------------------------------------------------
+## ----load-data, cache=TRUE--------------------------------------------------------------------------------
 details    <- read_csv("data/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz", show_col_types = FALSE)
 fatalities <- read_csv("data/StormEvents_fatalities-ftp_v1.0_d2024_c20261119.csv.gz", show_col_types = FALSE)
 locations  <- read_csv("data/StormEvents_locations-ftp_v1.0_d2024_c20261119.csv.gz", show_col_types = FALSE)
@@ -32,7 +32,7 @@ joined_data <- details %>%
 write_csv(joined_data, "data/StormEvents_joined_data.csv")
 
 
-## ----join-check------------------------------------------------------------------------------------------------------------------------------------------
+## ----join-check-------------------------------------------------------------------------------------------
 data.frame(
   dataset       = c("details", "joined_data"),
   rows          = c(nrow(details), nrow(joined_data)),
@@ -42,14 +42,14 @@ data.frame(
 max(table(details$EVENT_ID))
 
 
-## ----clean-months----------------------------------------------------------------------------------------------------------------------------------------
+## ----clean-months-----------------------------------------------------------------------------------------
 details <- details %>%
   mutate(MONTH_NAME = factor(MONTH_NAME,
                              levels = c("January", "February", "March", "April", "May", "June",
                                         "July", "August", "September", "October", "November", "December")))
 
 
-## ----combine-heat----------------------------------------------------------------------------------------------------------------------------------------
+## ----combine-heat-----------------------------------------------------------------------------------------
 table(details$EVENT_TYPE)[c("Heat", "Excessive Heat")]
 length(table(details$EVENT_TYPE))
 
@@ -65,14 +65,14 @@ details <- details %>%
 length(table(details$EVENT_TYPE))
 
 
-## ----health-total----------------------------------------------------------------------------------------------------------------------------------------
+## ----health-total-----------------------------------------------------------------------------------------
 details <- details %>%
   mutate(HEALTH_TOTAL = DEATHS_DIRECT + DEATHS_INDIRECT +
                         INJURIES_DIRECT + INJURIES_INDIRECT)
 sum(is.na(details$HEALTH_TOTAL))
 
 
-## ----convert-damage--------------------------------------------------------------------------------------------------------------------------------------
+## ----convert-damage---------------------------------------------------------------------------------------
 table(gsub("[0-9.]", "", details$DAMAGE_PROPERTY))
 table(gsub("[0-9.]", "", details$DAMAGE_CROPS))
 sum(is.na(details$DAMAGE_PROPERTY))
@@ -93,7 +93,7 @@ sum(is.na(details$PROPERTY_DMG))
 sum(is.na(details$CROP_DMG))
 
 
-## ----filter-states---------------------------------------------------------------------------------------------------------------------------------------
+## ----filter-states----------------------------------------------------------------------------------------
 keep_states <- c(toupper(state.name), "DISTRICT OF COLUMBIA")
 
 details_states <- details %>%
@@ -104,7 +104,7 @@ length(table(details_states$STATE))
 table(details$STATE[!(details$STATE %in% keep_states)])
 
 
-## ----q1-table--------------------------------------------------------------------------------------------------------------------------------------------
+## ----q1-table---------------------------------------------------------------------------------------------
 health_by_type <- details %>%
   group_by(EVENT_TYPE) %>%
   summarize(deaths       = sum(DEATHS_DIRECT + DEATHS_INDIRECT),
@@ -123,7 +123,7 @@ knitr::kable(head(arrange(health_by_type, desc(deaths)), 5), row.names = FALSE,
              caption = "Table 2. The 5 event types with the most deaths")
 
 
-## ----q1-plot, fig.width=9, fig.height=5------------------------------------------------------------------------------------------------------------------
+## ----q1-plot, fig.width=9, fig.height=5-------------------------------------------------------------------
 top10 <- head(health_by_type, 10)
 fig1_data <- rbind(data.frame(EVENT_TYPE = top10$EVENT_TYPE, harm = "Deaths", people = top10$deaths),
                    data.frame(EVENT_TYPE = top10$EVENT_TYPE, harm = "Injuries", people = top10$injuries))
@@ -140,7 +140,7 @@ ggplot(fig1_data, aes(x = EVENT_TYPE, y = people, fill = harm)) +
   theme(plot.title = element_text(hjust = 0.5))
 
 
-## ----q2-table--------------------------------------------------------------------------------------------------------------------------------------------
+## ----q2-table---------------------------------------------------------------------------------------------
 state_type_counts <- as.data.frame(table(details_states$STATE, details_states$EVENT_TYPE)) %>%
   rename(STATE = Var1, EVENT_TYPE = Var2, events = Freq)
 
@@ -156,8 +156,12 @@ knitr::kable(top_type_by_state,
              format.args = list(big.mark = ","),
              caption = "Table 3. The most common event type in each of the 50 states and DC")
 
+n_events <- function(state, type) {
+  state_type_counts$events[state_type_counts$STATE == state & state_type_counts$EVENT_TYPE == type]
+}
 
-## ----q2-plot-types, fig.width=10, fig.height=10----------------------------------------------------------------------------------------------------------
+
+## ----q2-plot-types, fig.width=10, fig.height=10-----------------------------------------------------------
 top6_types <- names(head(sort(table(details_states$EVENT_TYPE), decreasing = TRUE), 6))
 fig2_data <- data.frame()
 for (type in top6_types) {
@@ -184,7 +188,7 @@ ggplot(fig2_data, aes(x = bar_id, y = events, fill = leader)) +
   theme(plot.title = element_text(hjust = 0.5))
 
 
-## ----q3-table--------------------------------------------------------------------------------------------------------------------------------------------
+## ----q3-table---------------------------------------------------------------------------------------------
 top10_types <- names(head(sort(table(details$EVENT_TYPE), decreasing = TRUE), 10))
 
 top_types_data <- details %>%
@@ -205,7 +209,7 @@ round(nrow(top_types_data) / nrow(details) * 100, 1)
 flood_months <- table(top_types_data$MONTH_NAME[top_types_data$EVENT_TYPE == "Flood"])
 
 
-## ----q3-plot, fig.width=10, fig.height=12----------------------------------------------------------------------------------------------------------------
+## ----q3-plot, fig.width=10, fig.height=12-----------------------------------------------------------------
 fig3_data <- as.data.frame(table(top_types_data$EVENT_TYPE, top_types_data$MONTH_NAME)) %>%
   rename(EVENT_TYPE = Var1, MONTH = Var2, events = Freq) %>%
   group_by(EVENT_TYPE) %>%
@@ -223,7 +227,7 @@ ggplot(fig3_data, aes(x = MONTH, y = events, fill = peak)) +
   theme(plot.title = element_text(hjust = 0.5))
 
 
-## ----q4-table--------------------------------------------------------------------------------------------------------------------------------------------
+## ----q4-table---------------------------------------------------------------------------------------------
 damage_by_type <- details %>%
   group_by(EVENT_TYPE) %>%
   summarize(events            = length(EVENT_ID),
@@ -248,7 +252,7 @@ heat_zero_damage <- sum(details$EVENT_TYPE == "Heat" & details$PROPERTY_DMG == 0
 heat_zero_damage
 
 
-## ----q4-plot, fig.width=9, fig.height=6------------------------------------------------------------------------------------------------------------------
+## ----q4-plot, fig.width=9, fig.height=6-------------------------------------------------------------------
 fig4_types <- health_by_type$EVENT_TYPE[health_by_type$EVENT_TYPE %in%
                 c(head(health_by_type$EVENT_TYPE, 10), head(damage_by_type$EVENT_TYPE, 10))]
 fig4_data <- data.frame(EVENT_TYPE      = fig4_types,
@@ -266,7 +270,7 @@ ggplot(fig4_data, aes(x = damage_billions, y = health_total, label = label)) +
   theme(plot.title = element_text(hjust = 0.5))
 
 
-## ----pair-check------------------------------------------------------------------------------------------------------------------------------------------
+## ----pair-check-------------------------------------------------------------------------------------------
 pairs <- c("Flood", "Flash Flood", "Tropical Storm", "Hurricane (Typhoon)")
 pair_check <- data.frame(event_type      = pairs,
                          health_total    = health_by_type[pairs, "health_total"],
@@ -280,7 +284,7 @@ sum(pair_check$damage_millions[1:2])
 sum(pair_check$damage_millions[3:4])
 
 
-## ----fatality-locations----------------------------------------------------------------------------------------------------------------------------------
+## ----fatality-locations-----------------------------------------------------------------------------------
 fatal_types <- fatalities %>%
   left_join(select(details, EVENT_ID, EVENT_TYPE), by = "EVENT_ID") %>%
   mutate(LOCATION = ifelse(FATALITY_LOCATION %in% c("Outside/Open Areas", "Permanent Home",
@@ -301,7 +305,7 @@ nrow(fatalities)
 sum(details$DEATHS_DIRECT + details$DEATHS_INDIRECT)
 
 
-## ----fatality-plot, fig.width=10, fig.height=5-----------------------------------------------------------------------------------------------------------
+## ----fatality-plot, fig.width=10, fig.height=5------------------------------------------------------------
 fig5_totals <- table(fatal_types$EVENT_TYPE)[top6_deadly]
 type_labels <- paste(top6_deadly, " (", fig5_totals, " deaths)", sep = "")
 fig5_data$label <- factor(paste(fig5_data$EVENT_TYPE, " (", fig5_data$total, " deaths)", sep = ""),
@@ -316,7 +320,7 @@ ggplot(fig5_data, aes(x = label, y = percent, fill = LOCATION)) +
   coord_flip() +
   scale_fill_manual(values = c("Outside/Open Areas" = "darkorange", "Permanent Home" = "mediumseagreen",
                                "Mobile/Trailer Home" = "goldenrod", "Vehicle/Towed Trailer" = "hotpink",
-                               "In Water" = "forestgreen", "Other" = "gray60", "Unknown" = "gray85"),
+                               "In Water" = "steelblue", "Other" = "gray60", "Unknown" = "gray85"),
                     breaks = c("Outside/Open Areas", "Permanent Home", "Mobile/Trailer Home",
                                "Vehicle/Towed Trailer", "In Water", "Other", "Unknown")) +
   labs(title = "Where People Died, for the 6 Deadliest Event Types, U.S. 2024",
@@ -325,6 +329,6 @@ ggplot(fig5_data, aes(x = label, y = percent, fill = LOCATION)) +
   theme(plot.title = element_text(hjust = 0.5))
 
 
-## ----session-info----------------------------------------------------------------------------------------------------------------------------------------
+## ----session-info-----------------------------------------------------------------------------------------
 sessionInfo()
 
