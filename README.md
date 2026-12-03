@@ -33,7 +33,7 @@ Files downloaded on November 23, 2026.
 | File | Description |
 |---|---|
 | `FinalAnalysis.Rmd` | R Markdown report with all code, explanations, and results |
-| `FinalAnalysis.R` | R script with all code from the report, created from the Rmd with `knitr::purl()`. The code explanations are kept as comments. |
+| `FinalAnalysis.R` | R script with all code from the report, created from the Rmd with `knitr::purl()`. Each section starts with its chunk label as a comment. The explanations are in the Rmd. |
 | `data/` | Raw NOAA data files for 2024 |
 | `README.md` | This file |
 | `CodeBook.md` | Study design, processing steps, and variable definitions |

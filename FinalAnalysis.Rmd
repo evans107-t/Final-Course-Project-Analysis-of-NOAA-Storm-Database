@@ -175,12 +175,15 @@ To measure harm to population health, I added direct deaths, indirect deaths, di
 
 1. 1st line: `details <-` saves the changes to `details`, and `%>%` passes `details` to the next step.
 2. 2nd and 3rd lines: `mutate()` creates a new variable, `HEALTH_TOTAL`, by adding the four death and injury columns row by row. This gives one total per event.
+3. 4th line: `sum(is.na())` counts the events where `HEALTH_TOTAL` is `NA`. Adding anything to an `NA` gives `NA`, so the result is 0 only if none of the four death and injury columns has a missing value.
 
 ```{r health-total}
 details <- details %>%
   mutate(HEALTH_TOTAL = DEATHS_DIRECT + DEATHS_INDIRECT +
                         INJURIES_DIRECT + INJURIES_INDIRECT)
+sum(is.na(details$HEALTH_TOTAL))
 ```
+
 
 ### Converting damage estimates to dollar amounts
 
