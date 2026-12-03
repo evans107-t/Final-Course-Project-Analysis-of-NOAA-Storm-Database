@@ -44,7 +44,7 @@ The steps run in this order in `FinalAnalysis.Rmd`.
 
 ### Missing values
 
-- The four death and injury columns have no missing values.
+- The four death and injury columns have no missing values. The `health-total` chunk checks this with `sum(is.na(details$HEALTH_TOTAL))`, which returns 0. Adding an `NA` gives `NA`, so a missing value in any of the four columns would show up in `HEALTH_TOTAL`.
 - `DAMAGE_PROPERTY` is missing for 15,046 events and `DAMAGE_CROPS` for 15,413 events. These events stay `NA` after conversion and are left out of the damage totals with `na.rm = TRUE`. They are not set to 0, because NOAA records events with no damage as "0.00K," so a missing value means no estimate was reported, not that there was no damage. Damage totals therefore count only events with a reported estimate.
 - The `no_estimate` column in `damage_by_type` shows how many events of each type have no property damage estimate. For example, 26 of the 76 hurricane events have no estimate, so the hurricane total is likely low.
 - Heat's low damage total is not caused by missing estimates. Of its 5,831 events, 3,908 were recorded with $0 in property damage, and 1,921 have no estimate.
