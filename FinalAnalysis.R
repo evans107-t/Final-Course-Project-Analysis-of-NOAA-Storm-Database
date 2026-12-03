@@ -318,9 +318,9 @@ ggplot(fig5_data, aes(x = label, y = percent, fill = LOCATION)) +
   geom_text(aes(label = ifelse(percent >= 10, paste(round(percent), "%", sep = ""), "")),
             position = position_stack(vjust = 0.5), size = 3.5) +
   coord_flip() +
-  scale_fill_manual(values = c("Outside/Open Areas" = "darkorange", "Permanent Home" = "mediumseagreen",
-                               "Mobile/Trailer Home" = "goldenrod", "Vehicle/Towed Trailer" = "hotpink",
-                               "In Water" = "steelblue", "Other" = "gray60", "Unknown" = "gray85"),
+  scale_fill_manual(values = c("Outside/Open Areas" = "#FC8D62", "Permanent Home" = "#66C2A5",
+                               "Mobile/Trailer Home" = "#FFD92F", "Vehicle/Towed Trailer" = "#E78AC3",
+                               "In Water" = "#8DA0CB", "Other" = "gray60", "Unknown" = "gray85"),
                     breaks = c("Outside/Open Areas", "Permanent Home", "Mobile/Trailer Home",
                                "Vehicle/Towed Trailer", "In Water", "Other", "Unknown")) +
   labs(title = "Where People Died, for the 6 Deadliest Event Types, U.S. 2024",

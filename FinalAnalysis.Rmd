@@ -142,7 +142,7 @@ NOAA's list has other pairs of related event types, such as Flood and Flash Floo
 4. 4th line: `filter()` with `%in%` keeps only Heat, Excessive Heat, and Tornado events.
 5. 5th line: `group_by()` groups the rows by `EVENT_TYPE`.
 6. 6th and 7th lines: `summarize()` adds the four death and injury columns within each group. This shows each heat type's health total on its own, next to tornadoes.
-7. 8th line: prints `heat_check`. The Limitations section also pulls these totals from it.
+7. 8th line: prints `heat_check`. The paragraph below this chunk and the Limitations section also pull these totals from it.
 8. 9th line: `details <-` saves the changes to `details`, and `%>%` passes `details` to the next step.
 9. 10th line: `mutate()` changes the existing `EVENT_TYPE` column. `ifelse()` takes three arguments: a logical test (`EVENT_TYPE == "Excessive Heat"`), the value to use when the test is TRUE (`"Heat"`), and the value to use when it is FALSE (the original `EVENT_TYPE`).
 10. 11th line: `length(table())` counts the event types again. It should be one fewer than before.
@@ -163,7 +163,7 @@ details <- details %>%
 length(table(details$EVENT_TYPE))
 ```
 
-Excessive Heat alone has 353 deaths and injuries, and Heat alone has 392. Both are below Tornado's 711, but together they reach 745. Combining the two categories reduces the number of event types from 50 to 49.
+Excessive Heat alone has `r heat_check$health_total[heat_check$EVENT_TYPE == "Excessive Heat"]` deaths and injuries, and Heat alone has `r heat_check$health_total[heat_check$EVENT_TYPE == "Heat"]`. Both are below Tornado's `r heat_check$health_total[heat_check$EVENT_TYPE == "Tornado"]`, but together they reach `r sum(heat_check$health_total[heat_check$EVENT_TYPE %in% c("Heat", "Excessive Heat")])`. Combining the two categories reduces the number of event types from 50 to 49.
 
 ### Creating a total health impact variable
 
@@ -662,7 +662,7 @@ The join kept all `r format(nrow(fatal_types), big.mark = ",")` rows. The fatali
 7. 9th line: `geom_col()` draws the stacked bars using the actual values in the data. `color = "white"` draws a thin white line between the pieces so neighboring colors are easy to tell apart.
 8. 10th and 11th lines: `geom_text()` prints the percent on each piece that is at least 10% of its bar. `ifelse()` gives smaller pieces an empty label so their numbers don't crowd. `round()` drops the decimals, and `position_stack(vjust = 0.5)` centers each label in its piece.
 9. 12th line: `coord_flip()` rotates the plot 90 degrees so the bars run sideways and the labels read left to right.
-10. 13th to 17th lines: `scale_fill_manual()` sets a color for each location. Other and Unknown are gray so the known locations stand out. `breaks` sets the order of the legend.
+10. 13th to 17th lines: `scale_fill_manual()` sets a color for each location. The five known locations use colors from ColorBrewer's Set2 palette, the colorblind-safe palette from Lab 11. Each color is written as a hex code, a six-character code for one color, such as `#FC8D62` for orange. Running `RColorBrewer::brewer.pal(n = 6, name = "Set2")` in the console prints these codes. Other and Unknown stay gray so the known locations stand out. `breaks` sets the order of the legend.
 11. 18th and 19th lines: `labs()` sets the title, the axis label, and the legend title.
 12. 20th line: `theme_minimal()` removes the heavy gray background for a cleaner look.
 13. 21st line: `theme(plot.title = element_text(hjust = 0.5))` centers the title.
@@ -680,9 +680,9 @@ ggplot(fig5_data, aes(x = label, y = percent, fill = LOCATION)) +
   geom_text(aes(label = ifelse(percent >= 10, paste(round(percent), "%", sep = ""), "")),
             position = position_stack(vjust = 0.5), size = 3.5) +
   coord_flip() +
-  scale_fill_manual(values = c("Outside/Open Areas" = "darkorange", "Permanent Home" = "mediumseagreen",
-                               "Mobile/Trailer Home" = "goldenrod", "Vehicle/Towed Trailer" = "hotpink",
-                               "In Water" = "steelblue", "Other" = "gray60", "Unknown" = "gray85"),
+  scale_fill_manual(values = c("Outside/Open Areas" = "#FC8D62", "Permanent Home" = "#66C2A5",
+                               "Mobile/Trailer Home" = "#FFD92F", "Vehicle/Towed Trailer" = "#E78AC3",
+                               "In Water" = "#8DA0CB", "Other" = "gray60", "Unknown" = "gray85"),
                     breaks = c("Outside/Open Areas", "Permanent Home", "Mobile/Trailer Home",
                                "Vehicle/Towed Trailer", "In Water", "Other", "Unknown")) +
   labs(title = "Where People Died, for the 6 Deadliest Event Types, U.S. 2024",
