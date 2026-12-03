@@ -2,7 +2,7 @@
 
 Final course project for DAT 413 (Data Stewardship), Canisius University.
 
-**Published report:** https://rpubs.com/taylor_evans/noaa-storm-2024
+**Published report:** https://rpubs.com/taylor_evans/Health-Impact-and-Timing-of-Severe-Weather-Events-in-the-US-2024
 
 ## Overview
 
