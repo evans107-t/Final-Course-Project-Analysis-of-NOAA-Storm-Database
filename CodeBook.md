@@ -24,7 +24,7 @@ In each file name, `d2024` is the data year and `c20261119` is the date NOAA cre
 
 ### Processing steps
 
-The steps run in this order in `FinalAnalysis.Rmd`.
+The steps run in this order in `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.Rmd`.
 
 1. **Load and join.** If any raw file is missing from the `data` folder, it is downloaded from NOAA with `download.file()`. The three raw files are read directly from the compressed `.csv.gz` files and joined by `EVENT_ID` with `left_join()`, keeping every row of the details file. The second join uses `relationship = "many-to-many"` because some events have several rows in both the joined table and the fatalities file. The result, `joined_data`, is saved as `data/StormEvents_joined_data.csv`.
 2. **Check the join.** One event can have several location rows and several fatality rows, so the join repeats events. `joined_data` has 85,745 rows for 69,802 events, and its total of direct deaths is 4,852 compared with 774 in the details file. For this reason, every count of events, deaths, injuries, and damage comes from the details table, which has exactly one row per event. The one exception is Figure 5, which counts deaths from the fatalities file joined one-to-one as described in step 7.
@@ -78,7 +78,7 @@ Definitions are paraphrased from NOAA's format document linked above.
 
 ### Variables created during cleaning
 
-These are added to the `details` table in `FinalAnalysis.Rmd`.
+These are added to the `details` table in `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.Rmd`.
 
 | Variable | Type | Units | Description |
 |---|---|---|---|

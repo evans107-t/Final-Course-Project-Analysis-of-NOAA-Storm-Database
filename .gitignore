@@ -3,8 +3,8 @@
 .RData
 .Ruserdata
 data/*.csv
-FinalAnalysis_cache/
+*_cache/
 rsconnect/
 .DS_Store
-FinalAnalysis_files/
+*_files/
 .RDataTmp*

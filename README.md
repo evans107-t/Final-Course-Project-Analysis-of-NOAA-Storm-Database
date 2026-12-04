@@ -2,7 +2,7 @@
 
 Final course project for DAT 413 (Data Stewardship), Canisius University.
 
-**Published report:** http://rpubs.com/taylor_evans/Health-Harm-Economic-Damage-and-Where-and-When-Severe-Weather-Strikes-in-the-US-2024
+**Published report:** https://rpubs.com/taylor_evans/Health-Harm-Economic-Damage-and-Where-and-When-Severe-Weather-Strikes-in-the-US-2024
 
 ## Overview
 
@@ -32,12 +32,12 @@ Files downloaded on November 23, 2026.
 
 | File | Description |
 |---|---|
-| `FinalAnalysis.Rmd` | R Markdown report with all code, explanations, and results |
-| `FinalAnalysis.R` | R script with all code from the report, created from the Rmd with `knitr::purl()`. Each section starts with its chunk label as a comment. The explanations are in the Rmd. |
+| `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.Rmd` | R Markdown report with all code, explanations, and results |
+| `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.R` | R script with all code from the report, created from the Rmd with `knitr::purl()`. Each section starts with its chunk label as a comment. The explanations are in the Rmd. |
 | `data/` | Raw NOAA data files for 2024 |
 | `README.md` | This file |
 | `CodeBook.md` | Study design, processing steps, and variable definitions |
-| `FinalAnalysis.html` | Knitted report, the same version published on RPubs |
+| `Health-Harm,-Economic-Damage,-and-Where-and-When-Severe-Weather-Strikes-in-the-U.S.,-2024.html` | Knitted report, the same version published on RPubs |
 | `NOAA-Storm-Analysis.Rproj` | RStudio project file that sets the working directory |
 
 ## Software
@@ -57,8 +57,8 @@ The full session information is at the end of the published report.
 1. Clone or download this repository.
 2. Open `NOAA-Storm-Analysis.Rproj` in RStudio.
 3. Install the required packages if needed: `install.packages(c("dplyr", "readr", "ggplot2", "knitr", "rmarkdown"))`.
-4. Open `FinalAnalysis.Rmd` and click **Knit**.
-5. To run `FinalAnalysis.R` instead of knitting, maximize the Plots pane first. Figures 2 and 3 are large panel plots and fail with "figure margins too large" in a small pane.
+4. Open `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.Rmd` and click **Knit**.
+5. To run `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.R` instead of knitting, maximize the Plots pane first. Figures 2 and 3 are large panel plots and fail with "figure margins too large" in a small pane.
 
 All file paths are relative to the project folder, so the report runs on any computer with the project files. If the raw files are missing from the `data` folder, the report downloads them from NOAA when it is knit.
 
