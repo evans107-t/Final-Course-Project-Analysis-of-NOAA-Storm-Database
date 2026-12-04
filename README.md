@@ -2,7 +2,7 @@
 
 Final course project for DAT 413 (Data Stewardship), Canisius University.
 
-**Published report:** https://rpubs.com/taylor_evans/Health-Impact-and-Timing-of-Severe-Weather-Events-in-the-US-2024
+**Published report:** http://rpubs.com/taylor_evans/Health-Harm-Economic-Damage-and-Where-and-When-Severe-Weather-Strikes-in-the-US-2024
 
 ## Overview
 

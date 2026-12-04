@@ -1,6 +1,6 @@
 # Codebook
 
-This codebook describes the data, processing steps, and variables used in the report *Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024*. All processing happens in `FinalAnalysis.Rmd`, which starts from the raw files.
+This codebook describes the data, processing steps, and variables used in the report *Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024*. All processing happens in `Health Harm, Economic Damage, and Where and When Severe Weather Strikes in the U.S., 2024.Rmd`, which starts from the raw files.
 
 ## Study design
 
